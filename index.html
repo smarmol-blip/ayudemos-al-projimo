@@ -306,6 +306,12 @@ button{width:100%;}
 <div class="stat"><h3>500+</h3><p>Donaciones</p></div>
 <div class="stat"><h3>50</h3><p>Voluntarios</p></div>
 </div>
+
+<!-- GRAFICA -->
+<div style="max-width:600px;margin:40px auto;">
+<canvas id="graficaImpacto"></canvas>
+</div>
+
 </section>
 
 <section id="donar">
@@ -352,6 +358,9 @@ button{width:100%;}
 </div>
 </div>
 
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <script>
 
 const images=document.querySelectorAll(".grid img");
@@ -381,13 +390,44 @@ formModal.style.display="none";
 }
 });
 
-
-// ✅ AGREGADO
 const form = document.querySelector("#formModal form");
 
 form.addEventListener("submit", function(e){
 e.preventDefault();
 alert("Gracias por su colaboración");
+});
+
+// GRAFICA
+const ctx = document.getElementById('graficaImpacto').getContext('2d');
+
+new Chart(ctx, {
+type: 'bar',
+data: {
+labels: ['Familias', 'Donaciones', 'Voluntarios'],
+datasets: [{
+label: 'Impacto del Proyecto',
+data: [100, 500, 50],
+backgroundColor: [
+'#1e3c72',
+'#2a5298',
+'#ffd700'
+],
+borderRadius: 10
+}]
+},
+options: {
+responsive: true,
+plugins: {
+legend: {
+display: false
+}
+},
+scales: {
+y: {
+beginAtZero: true
+}
+}
+}
 });
 
 </script>
